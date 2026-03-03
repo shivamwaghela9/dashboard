@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Analytics Multi-Page Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .nav-link { @apply px-4 py-2 rounded-lg font-bold transition flex items-center gap-2; }
+        .nav-active { @apply bg-blue-600 text-white shadow-md; }
+        .nav-inactive { @apply text-slate-500 hover:bg-slate-100; }
+        .page-hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <div class="flex flex-col md:flex-row">
+        <nav class="w-full md:w-64 bg-white border-r h-auto md:h-screen p-6 flex flex-col gap-8 sticky top-0">
+            <div>
+                <h1 class="text-xl font-black italic tracking-tighter">AMZ<span class="text-blue-600">HUB</span></h1>
+                <p class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">v2026.03.03</p>
+            </div>
+            
+            <div class="flex flex-col gap-2">
+                <button onclick="showPage('customer')" id="btn-customer" class="nav-link nav-active">
+                    <span>👤</span> Customer Metrics
+                </button>
+                <button onclick="showPage('shopping')" id="btn-shopping" class="nav-link nav-inactive">
+                    <span>🛒</span> Shopping Metrics
+                </button>
+                <button onclick="showPage('keywords')" id="btn-keywords" class="nav-link nav-inactive">
+                    <span>🔍</span> Keyword Analysis
+                </button>
+            </div>
+
+            <div class="mt-auto border-t pt-4">
+                <p class="text-xs text-slate-400">Connected to Store: <br><span class="text-slate-900 font-bold italic">Aura Sneaker Co.</span></p>
+            </div>
+        </nav>
+
+        <main class="flex-1 p-8">
+            
+            <section id="page-customer">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-2xl font-black">Customer Loyalty & Satisfaction</h2>
+                    <button onclick="downloadCSV('customer')" class="bg-white border px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-50">Download Customer Data ↓</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="bg-white p-6 rounded-2xl border">
+                        <p class="text-xs font-bold text-slate-400 mb-1">Repeat Purchase Rate</p>
+                        <p class="text-3xl font-black">28.4%</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border">
+                        <p class="text-xs font-bold text-slate-400 mb-1">Avg. Star Rating</p>
+                        <p class="text-3xl font-black">4.7 ⭐</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border">
+                        <p class="text-xs font-bold text-slate-400 mb-1">Return Rate</p>
+                        <p class="text-3xl font-black text-red-500">8.2%</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-shopping" class="page-hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-2xl font-black">Shopping Funnel & CVR</h2>
+                    <button onclick="downloadCSV('shopping')" class="bg-white border px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-50">Download Shopping Data ↓</button>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border mb-6">
+                    <h3 class="font-bold mb-6">Market Share (SQP Report)</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between text-sm"><span>Impression Share</span><span class="font-bold">14.2%</span></div>
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden"><div class="bg-blue-600 h-full w-[14%]"></div></div>
+                        <div class="flex justify-between text-sm"><span>Click Share</span><span class="font-bold">18.5%</span></div>
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden"><div class="bg-blue-500 h-full w-[18%]"></div></div>
+                        <div class="flex justify-between text-sm"><span>Purchase Share</span><span class="font-bold">22.1%</span></div>
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden"><div class="bg-blue-400 h-full w-[22%]"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-keywords" class="page-hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-2xl font-black">Search Keyword Bidding Strategy</h2>
+                    <button onclick="downloadCSV('keywords')" class="bg-white border px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-slate-50">Download Keyword Data ↓</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl border border-green-200">
+                        <h3 class="text-green-700 font-bold mb-4">🚀 High-Opportunity (Bid UP)</h3>
+                        <ul class="text-sm space-y-3">
+                            <li class="flex justify-between border-b pb-2"><span>"wide sneakers for running"</span><b>+20%</b></li>
+                            <li class="flex justify-between border-b pb-2"><span>"cushioned walking shoes"</span><b>+15%</b></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-red-200">
+                        <h3 class="text-red-700 font-bold mb-4">🛡️ Budget Bleed (Bid DOWN)</h3>
+                        <ul class="text-sm space-y-3">
+                            <li class="flex justify-between border-b pb-2"><span>"shoes" (too broad)</span><b>-45%</b></li>
+                            <li class="flex justify-between border-b pb-2"><span>"free giveaways"</span><b>Negative</b></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Page Navigation Logic
+        function showPage(pageId) {
+            // Hide all pages
+            document.getElementById('page-customer').classList.add('page-hidden');
+            document.getElementById('page-shopping').classList.add('page-hidden');
+            document.getElementById('page-keywords').classList.add('page-hidden');
+            
+            // Show target page
+            document.getElementById('page-' + pageId).classList.remove('page-hidden');
+
+            // Reset nav buttons
+            const buttons = ['btn-customer', 'btn-shopping', 'btn-keywords'];
+            buttons.forEach(id => {
+                document.getElementById(id).className = 'nav-link nav-inactive';
+            });
+            
+            // Activate clicked button
+            document.getElementById('btn-' + pageId).className = 'nav-link nav-active';
+        }
+
+        // CSV Download Logic per Page
+        function downloadCSV(type) {
+            let data = [];
+            let filename = "";
+
+            if (type === 'customer') {
+                data = [["Metric", "Value"], ["Repeat Purchase Rate", "28.4%"], ["Star Rating", "4.7"], ["Return Rate", "8.2%"]];
+                filename = "Customer_Metrics_2026.csv";
+            } else if (type === 'shopping') {
+                data = [["Funnel Stage", "Brand Share %"], ["Impressions", "14.2%"], ["Clicks", "18.5%"], ["Purchases", "22.1%"]];
+                filename = "Shopping_Funnel_2026.csv";
+            } else if (type === 'keywords') {
+                data = [["Keyword", "Strategy", "Adjustment"], ["wide sneakers for running", "Bid Up", "+20%"], ["shoes", "Bid Down", "-45%"]];
+                filename = "Keyword_Strategy_2026.csv";
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8," + data.map(e => e.join(",")).join("\n");
+            const link = document.createElement("a");
+            link.setAttribute("href", encodeURI(csvContent));
+            link.setAttribute("download", filename);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
